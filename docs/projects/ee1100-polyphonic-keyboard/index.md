@@ -37,3 +37,18 @@ The design called for eight keys (C4 to C5) read through a 16-channel analog mul
   <img src="circuit.png" alt="Picture of the prototype circuit">
   <figcaption>Protype circuit with five keys, though only three are connected to the Arduino due to limited analog ports. Display and status LED also visible.</figcaption>
 </figure>
+
+## Further Work
+
+The showcase exposed the weak point of the first design: the analog front end. I'm now redesigning the sensing side as its own PCB in KiCad, separate from the synthesis hardware, so each half can be iterated on independently.
+
+The new design is built from modular **octave boards**. Each one reads 12 keys (C♯ to C) through a CD74HC4067 16-channel multiplexer, buffered by a TLV9061 op-amp so the mux output settles quickly between channels. Boards daisy-chain on a shared 20-pin ribbon cable carrying the select lines, power, and eight analog return lines. Each board has a solder jumper that picks which analog line it drives, so up to eight boards share one bus. Seven boards plus a partial eighth cover a full 88-key range (A0 to C8), and every board is physically sized so the keys tile at standard key pitch.
+
+Instead of hard-wiring force sensors, each channel is a generic 3-pin socket (GND, 3.3 V, signal) with a pulldown and series resistor on board. Pressure sensors plug in on small breakout boards, but anything that outputs 0–3.3 V can be swapped in to experiment with other sensing methods.
+
+The next step is a separate STM32-based main board that scans the bus and handles synthesis, with a proper I²S DAC replacing PWM audio output.
+
+<figure>
+  <img src="octave-board.png" alt="KiCad render of the octave sensor board">
+  <figcaption>Octave sensor board (rev 0.2), 12 input channels feeding a multiplexer and buffer onto the shared ribbon bus.</figcaption>
+</figure>
