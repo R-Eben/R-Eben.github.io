@@ -76,7 +76,7 @@ I displayed everything first in Gazebo, but moved later to RViz as it is much ch
 <div class="figure-trio">
   <figure>
     <img src="gazebo.jpg" alt="Gazebo simulation of the robot among scattered boxes, spheres, and cylinders, with blue simulated LIDAR rays fanning out from it" loading="lazy">
-    <figcaption>The first version in Gazebo, with simulated LIDAR rays in blue.</figcaption>
+    <figcaption>The first version in Gazebo, with simulated LIDAR rays.</figcaption>
   </figure>
   <figure>
     <img src="rviz.jpg" alt="RViz surface map of the potential field magnitude, with obstacles rising as tall blocks and the goal as a blue depression" loading="lazy">
@@ -96,7 +96,7 @@ I then moved the go-to-goal controller from simulation onto a physical robot, th
   <video controls preload="metadata" playsinline>
     <source src="go_to_goal.mp4" type="video/mp4">
   </video>
-  <figcaption>The go-to-goal controller driving the real robot to a target pose, tracked by OptiTrack.</figcaption>
+  <figcaption>The go-to-goal controller driving the weeding bot.</figcaption>
 </figure>
 
 ## Mapping with a depth camera
@@ -107,7 +107,7 @@ Instead of a dedicated LIDAR, this setup uses a depth camera to produce LIDAR-st
   <video controls preload="metadata" playsinline>
     <source src="simulated_lidar_map.mp4" type="video/mp4">
   </video>
-  <figcaption>SLAM Toolbox building a map from the depth camera's simulated LIDAR scans.</figcaption>
+  <figcaption>An occupancy map of the Optitrack area created using simulated LIDAR from a depth camera.</figcaption>
 </figure>
 
 ## What's next
