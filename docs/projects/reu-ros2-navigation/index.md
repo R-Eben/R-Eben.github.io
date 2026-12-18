@@ -88,6 +88,28 @@ I displayed everything first in Gazebo, but moved later to RViz as it is much ch
   </figure>
 </div>
 
+## Go-to-goal on a real robot
+
+I then moved the go-to-goal controller from simulation onto a physical robot, though keeping the same node structure as the simulator. The visualizer still publishes a target pose and draws the robot's current pose, and the controller still subscribes to the target pose and to the robot's actual pose, which is published from an OptiTrack motion capture system running on a separate machine, received over Wi-Fi. From these, the controller calculates a target velocity and sends it to a motor driver node, which takes the place of the simulator's kinematics node and drives the motor outputs.
+
+<figure>
+  <video controls preload="metadata" playsinline>
+    <source src="go_to_goal.mp4" type="video/mp4">
+  </video>
+  <figcaption>The go-to-goal controller driving the real robot to a target pose, tracked by OptiTrack.</figcaption>
+</figure>
+
+## Mapping with a depth camera
+
+Instead of a dedicated LIDAR, this setup uses a depth camera to produce LIDAR-style scans for mapping. An Intel RealSense D435i publishes its depth images, and the `depthimage_to_laserscan` package converts each one into a laser scan message on `/scan`. An OptiTrack node runs alongside it to supply odometry and TF information. SLAM Toolbox subscribes to the scan and odometry and builds an occupancy map of the space.
+
+<figure>
+  <video controls preload="metadata" playsinline>
+    <source src="simulated_lidar_map.mp4" type="video/mp4">
+  </video>
+  <figcaption>SLAM Toolbox building a map from the depth camera's simulated LIDAR scans.</figcaption>
+</figure>
+
 ## What's next
 
-The end goal is to run these algorithms on the actual weeding robot. Building them in simulation first, however, allows me to see how these  has let me test ideas quickly, see exactly why something fails, and make mistakes that don’t cost hardware.
+My next main goal is to fuse the vision and pathing together. Controller nodes, motor nodes, camera nodes, and LIDAR nodes have all been working on their own, but some of the most difficulty I've experienced in projects, such as with AERO, is getting different things to work together in a comprehensive system, so we'll see how long that takes! 
