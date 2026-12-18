@@ -1,19 +1,19 @@
 ---
 layout: default
 type: project
-title: ROS 2 Robot Navigation Simulators
+title: ROS 2 Robot Navigation
 date: 2026-09-01
 course: UVM REU · Autonomous Weeding Robot
 summary: >-
-  A differential drive robot simulator built from three ROS 2 nodes, extended
-  into a potential field controller that steers around obstacles using
-  simulated LIDAR, visualized in RViz.
+  ROS 2 navigation for a differential drive robot: a go-to-goal simulator and a
+  potential field controller using simulated LIDAR, then go-to-goal control and
+  SLAM mapping on a real robot tracked by OptiTrack.
 thumbnail: /projects/reu-ros2-navigation/rviz.jpg
 permalink: /projects/reu-ros2-navigation/
 math: true
 ---
 
-As an undergraduate researcher at UVM under Dr. Duffaut, I have been working on the robot's navigation. To learn ROS 2 and test control strategies, I created two simulators: a go-to-goal differential drive simulator, and a potential field controller that avoids obstacles using simulated LIDAR.
+As an undergraduate researcher at UVM under Dr. Duffaut, I have been working on the robot's navigation. To learn ROS 2 and test control strategies, I first created two simulators: a go-to-goal differential drive simulator, and a potential field controller that avoids obstacles using simulated LIDAR. I then brought the go-to-goal controller onto a physical robot, and set up mapping with a depth camera and SLAM Toolbox.
 
 ## Differential drive simulator
 
