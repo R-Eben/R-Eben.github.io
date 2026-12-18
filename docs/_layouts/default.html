@@ -36,7 +36,7 @@
     }
     a { color: var(--blue); text-underline-offset: 0.15em; }
     a:hover { color: var(--blue-dark); }
-    img { max-width: 100%; height: auto; }
+    img, video { max-width: 100%; height: auto; }
     :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
 
     .skip-link {
@@ -191,7 +191,8 @@
     .lightbox-detail { margin-top: 0.4rem !important; font-size: 0.95rem; }
     
     /* Hobby page photos */
-    main figure img { display: block; border-radius: 6px; }
+    main figure img, main figure video { display: block; border-radius: 6px; }
+    main figure.narrow { max-width: 36rem; margin-left: auto; margin-right: auto; }
     .media-row { display: grid; gap: 1.25rem; align-items: center; margin-bottom: 1rem; }
     .media-row p { margin: 0; }
     .media-row figure { margin: 0; }
