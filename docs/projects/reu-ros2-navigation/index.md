@@ -103,7 +103,7 @@ I then moved the go-to-goal controller from simulation onto a physical robot, th
 
 Instead of a dedicated LIDAR, this setup uses a depth camera to produce LIDAR-style scans for mapping. An Intel RealSense D435i publishes its depth images, and the `depthimage_to_laserscan` package converts each one into a laser scan message on `/scan`. An OptiTrack node runs alongside it to supply odometry and TF information. SLAM Toolbox subscribes to the scan and odometry and builds an occupancy map of the space.
 
-<figure class="narrow">
+<figure>
   <video controls preload="metadata" playsinline>
     <source src="simulated_lidar_map.mp4" type="video/mp4">
   </video>
